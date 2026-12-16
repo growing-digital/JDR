@@ -2536,3 +2536,318 @@ a.contact-info-card:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =====================================================
+   JDR MOBILE FIXES
+   Mobile navigation + loading screen
+   Desktop design remains unchanged
+===================================================== */
+
+/* TABLET AND MOBILE NAVIGATION */
+@media (max-width: 850px) {
+  .site-header {
+    z-index: 1000;
+  }
+
+  .header-inner {
+    min-width: 0;
+    gap: 12px;
+  }
+
+  .brand {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .brand-symbol {
+    flex: 0 0 auto;
+  }
+
+  .brand-name {
+    min-width: 0;
+  }
+
+  .brand-name strong,
+  .brand-name small {
+    white-space: nowrap;
+  }
+
+  .menu-toggle {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 43px;
+    width: 43px;
+    height: 43px;
+    padding: 0;
+  }
+
+  .desktop-nav {
+    right: 0;
+    left: 0;
+    width: 100%;
+    max-height: calc(100svh - var(--header-height));
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px 25px 24px;
+  }
+
+  .desktop-nav > a:not(.nav-cta) {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 50px;
+    padding: 14px 5px;
+    line-height: 1.5;
+  }
+
+  .desktop-nav .nav-cta {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 16px;
+  }
+}
+
+/* MOBILE NAVIGATION + LOADER */
+@media (max-width: 600px) {
+  /* NAVBAR */
+
+  .site-header {
+    width: 100%;
+  }
+
+  .header-inner {
+    width: calc(100% - 30px);
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand {
+    gap: 9px;
+  }
+
+  .brand-symbol {
+    width: 37px;
+    height: 37px;
+    border-radius: 10px;
+  }
+
+  .brand-name strong {
+    font-size: 17px;
+    letter-spacing: -0.6px;
+  }
+
+  .brand-name small {
+    font-size: 6px;
+    letter-spacing: 0.9px;
+  }
+
+  .menu-toggle {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+  }
+
+  .desktop-nav {
+    top: calc(100% + 1px);
+    right: 0;
+    left: 0;
+    width: 100%;
+    max-height: calc(100svh - var(--header-height) - 8px);
+    padding: 12px 20px 22px;
+    gap: 0;
+    border-radius: 0 0 14px 14px;
+  }
+
+  .desktop-nav > a:not(.nav-cta) {
+    min-height: 49px;
+    padding: 14px 5px;
+    font-size: 13px;
+  }
+
+  .desktop-nav .nav-cta {
+    min-height: 47px;
+    margin-top: 15px;
+    font-size: 12px;
+  }
+
+  /* LOADER SCREEN */
+
+  .loader-screen {
+    min-height: 100svh;
+    padding:
+      max(20px, env(safe-area-inset-top))
+      0
+      max(20px, env(safe-area-inset-bottom));
+  }
+
+  .loader-content {
+    width: calc(100% - 36px);
+    max-width: 400px;
+    margin-inline: auto;
+  }
+
+  .loader-mark {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 22px;
+    border-radius: 17px;
+  }
+
+  .loader-mark svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .loader-kicker {
+    margin-bottom: 12px;
+    font-size: 9px;
+    letter-spacing: 1.8px;
+    line-height: 1.6;
+  }
+
+  .loader-content h2 {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto 27px;
+    font-size: clamp(23px, 7vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .loader-track {
+    width: 100%;
+    max-width: 100%;
+    height: 3px;
+    margin-inline: auto;
+  }
+
+  .loader-meta {
+    width: 100%;
+    gap: 12px;
+    margin-top: 12px;
+    font-size: 10px;
+  }
+
+  .loader-meta span {
+    min-width: 0;
+  }
+
+  .loader-orbit {
+    width: min(85vw, 360px);
+    height: min(85vw, 360px);
+  }
+
+  .orbit-two {
+    width: min(112vw, 480px);
+    height: min(112vw, 480px);
+  }
+
+  .loader-bottom {
+    right: 12px;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: 12px;
+    width: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 9px 19px;
+    padding-inline: 5px;
+    font-size: 7px;
+    line-height: 1.6;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  .loader-bottom span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* EXTRA SMALL PHONES */
+@media (max-width: 380px) {
+  .header-inner {
+    width: calc(100% - 24px);
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-symbol {
+    width: 35px;
+    height: 35px;
+  }
+
+  .brand-name strong {
+    font-size: 16px;
+  }
+
+  .brand-name small {
+    font-size: 5.5px;
+    letter-spacing: 0.7px;
+  }
+
+  .menu-toggle {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .loader-content {
+    width: calc(100% - 30px);
+  }
+
+  .loader-mark {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 18px;
+  }
+
+  .loader-content h2 {
+    font-size: clamp(21px, 7vw, 27px);
+    margin-bottom: 23px;
+  }
+
+  .loader-bottom {
+    gap: 7px 13px;
+    font-size: 6px;
+    letter-spacing: 0.8px;
+  }
+}
+
+/* SHORT MOBILE SCREENS */
+@media (max-width: 600px) and (max-height: 650px) {
+  .loader-mark {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 13px;
+  }
+
+  .loader-mark svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .loader-kicker {
+    margin-bottom: 8px;
+  }
+
+  .loader-content h2 {
+    margin-bottom: 18px;
+    font-size: clamp(20px, 6vw, 26px);
+  }
+
+  .loader-bottom {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    gap: 5px 12px;
+  }
+}

@@ -54,8 +54,7 @@ const COMPANY_LOCATION = "Tamil Nadu, India";
 const TOTAL_FRAMES = 300;
 
 const FRAME_PATH = (number) =>
-  `/frames/frame-${String(number).padStart(3, "0")}.webp`;
-
+  `${import.meta.env.BASE_URL}frames/frame-${String(number).padStart(3, "0")}.webp`;
 
 // --------------------------------------------------
 // ANIMATION VARIANTS

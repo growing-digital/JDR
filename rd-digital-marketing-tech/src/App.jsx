@@ -309,57 +309,57 @@ function SequenceHero({ reducedMotion }) {
     );
   }, []);
 
-  useEffect(() => {
-    const images = [];
+ 
+useEffect(() => {
+  let cancelled = false;
 
-    let loaded = 0;
+  const images = [];
 
-    for (let i = 1; i <= TOTAL_FRAMES; i++) {
-      const image = new Image();
+  for (let i = 1; i <= TOTAL_FRAMES; i++) {
+    const image = new Image();
+    const frameIndex = i - 1;
 
-      image.src = FRAME_PATH(i);
-
-      image.onload = () => {
-        loaded += 1;
-
-        if (i === 1 || loaded % 5 === 0) {
-          if (frameRef.current === 0) {
-            drawFrame(0);
-          }
-        }
-      };
-
-      image.onerror = () => {
-        loaded += 1;
-      };
-
-      images.push(image);
-    }
-
-    imagesRef.current = images;
-
-    const firstImage = images[0];
-
-    if (firstImage) {
-      if (firstImage.complete && firstImage.naturalWidth) {
-        drawFrame(0);
-      } else {
-        firstImage.onload = () => drawFrame(0);
+    image.onload = () => {
+      // Redraw when the currently selected frame finishes loading.
+      if (!cancelled && frameRef.current === frameIndex) {
+        drawFrame(frameIndex);
       }
-    }
-
-    const handleResize = () => {
-      drawFrame(frameRef.current);
     };
 
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-
-      imagesRef.current = [];
+    image.onerror = () => {
+      console.error("Failed to load hero frame:", image.src);
     };
-  }, [drawFrame]);
+
+    images.push(image);
+    image.src = FRAME_PATH(i);
+  }
+
+  imagesRef.current = images;
+
+  const handleResize = () => {
+    drawFrame(frameRef.current);
+  };
+
+  window.addEventListener("resize", handleResize);
+
+  // Draw the first frame if it is already available.
+  if (images[0]?.complete && images[0]?.naturalWidth) {
+    drawFrame(0);
+  }
+
+  return () => {
+    cancelled = true;
+
+    window.removeEventListener("resize", handleResize);
+
+    images.forEach((image) => {
+      image.onload = null;
+      image.onerror = null;
+    });
+
+    imagesRef.current = [];
+  };
+}, [drawFrame]);
 
   useEffect(() => {
     if (reducedMotion) {

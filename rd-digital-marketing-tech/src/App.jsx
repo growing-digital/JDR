@@ -297,9 +297,15 @@ function SequenceHero({ reducedMotion }) {
       drawHeight = width / imageRatio;
     }
 
-    const x = (width - drawWidth) / 2;
-    const y = (height - drawHeight) / 2;
+   const isMobile = window.innerWidth <= 600;
 
+const x = (width - drawWidth) / 2;
+
+// Slightly reposition the visual on mobile.
+const y = isMobile
+  ? (height - drawHeight) * 0.35
+  : (height - drawHeight) / 2;
+  
     context.drawImage(
       image,
       x,

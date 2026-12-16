@@ -2045,78 +2045,86 @@ a.contact-info-card:hover {
     letter-spacing: 1.2px;
   }
 
-  /* Hero */
+  /* Hero - improved mobile layout and scroll pacing */
 
   .sequence-section {
-    height: 220vh;
-    min-height: 1300px;
+    height: 180vh;
+    min-height: 0;
   }
 
   .sequence-sticky {
-    min-height: 570px;
+    height: 100svh;
+    min-height: 0;
   }
 
   .sequence-canvas {
-    opacity: 0.55;
+    opacity: 0.48;
   }
 
   .sequence-shade {
     background:
       linear-gradient(
-        90deg,
-        rgba(4, 12, 24, 0.9),
-        rgba(4, 12, 24, 0.55)
+        180deg,
+        rgba(4, 12, 24, 0.35) 0%,
+        rgba(4, 12, 24, 0.55) 45%,
+        rgba(4, 12, 24, 0.92) 100%
       ),
       linear-gradient(
-        0deg,
-        rgba(4, 12, 24, 0.8),
-        transparent 60%
+        90deg,
+        rgba(4, 12, 24, 0.65),
+        rgba(4, 12, 24, 0.12)
       );
+  }
+
+  .hero-wrap {
+    align-items: center;
   }
 
   .hero-copy {
     width: 100%;
-    padding-top: 30px;
+    padding: 20px 0 45px;
   }
 
   .hero-topline {
     gap: 9px;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
     font-size: 8px;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.3px;
   }
 
   .hero-topline-line {
-    width: 25px;
+    width: 22px;
   }
 
   .hero-index {
-    margin-bottom: 15px;
+    margin-bottom: 13px;
     font-size: 9px;
   }
 
   .hero-heading-wrap h1 {
-    font-size: clamp(43px, 11vw, 62px);
-    line-height: 1.08;
-    letter-spacing: -2.8px;
+    font-size: clamp(39px, 10vw, 55px);
+    line-height: 1.1;
+    letter-spacing: -2.4px;
   }
 
   .hero-description {
-    max-width: 440px;
-    margin-top: 20px;
+    max-width: 390px;
+    margin-top: 17px;
     font-size: 13px;
-    line-height: 1.8;
+    line-height: 1.7;
   }
 
   .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
     gap: 10px;
-    margin-top: 25px;
+    margin-top: 22px;
   }
 
   .button {
-    min-height: 49px;
-    padding-inline: 17px;
-    font-size: 11px;
+    min-height: 47px;
+    padding-inline: 15px;
+    font-size: 10px;
   }
 
   .hero-primary-btn,
@@ -2127,8 +2135,8 @@ a.contact-info-card:hover {
   .hero-bottom-info {
     align-items: flex-start;
     flex-direction: column;
-    gap: 14px;
-    margin-top: 35px;
+    gap: 12px;
+    margin-top: 25px;
   }
 
   .hero-proof {
@@ -2141,10 +2149,10 @@ a.contact-info-card:hover {
   }
 
   .hero-bottom {
-    bottom: 18px;
-    gap: 12px;
+    bottom: 14px;
+    gap: 10px;
     font-size: 7px;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
   }
 
   /* Section headings */
